@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AcademIA - Dashboard</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#1e1b19",
+                    "on-secondary-container": "#007168",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f7efeb",
+                    "secondary-container": "#70f8e8",
+                    "on-primary-fixed-variant": "#184974",
+                    "primary-fixed": "#d1e4ff",
+                    "inverse-surface": "#33302d",
+                    "on-primary-container": "#95bff1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#fca967",
+                    "primary-fixed-dim": "#a0cafc",
+                    "outline": "#72777f",
+                    "surface-container-high": "#eee7e3",
+                    "secondary-fixed": "#70f8e8",
+                    "tertiary": "#552900",
+                    "surface-bright": "#fff8f5",
+                    "surface": "#fff8f5",
+                    "surface-container-low": "#faf2ee",
+                    "tertiary-fixed": "#ffdcc4",
+                    "on-secondary-fixed": "#00201d",
+                    "on-surface-variant": "#42474f",
+                    "tertiary-fixed-dim": "#ffb780",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "primary-container": "#1f4e79",
+                    "surface-container": "#f4ece8",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#001d35",
+                    "surface-tint": "#35618d",
+                    "outline-variant": "#c2c7d0",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#763c00",
+                    "secondary": "#006a62",
+                    "background": "#fff8f5",
+                    "secondary-fixed-dim": "#4fdbcc",
+                    "on-background": "#1e1b19",
+                    "primary": "#00375e",
+                    "on-tertiary-fixed": "#2f1400",
+                    "inverse-primary": "#a0cafc",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#e0d9d5",
+                    "surface-variant": "#e8e1dd",
+                    "on-secondary-fixed-variant": "#005049",
+                    "surface-container-highest": "#e8e1dd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-width": "260px",
+                    "density-roomy": "16px",
+                    "gutter": "16px",
+                    "density-tight": "4px",
+                    "density-regular": "8px",
+                    "container-padding": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"], "body-sm": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Inter"], "headline-sm": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "display": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c2c7d0; border-radius: 10px; }
+        .glass-card {
+            background: rgba(255, 248, 245, 0.7);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md flex min-h-screen">
+<!-- SIDEBAR (Shared Component: SideNavBar) -->
+<aside class="w-sidebar-width h-screen sticky left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col py-density-roomy z-50">
+<!-- Brand -->
+<div class="px-container-padding mb-8">
+<h1 class="font-display text-display text-primary">AcademIA</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Master's Workspace</p>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 px-density-regular space-y-1">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-2 border-l-2 border-primary text-primary font-bold bg-secondary-container/20 transition-all duration-100 scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<!-- Courses Section (Prompt Specific) -->
+<div class="pt-6 pb-2 px-4">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Mis Cursos</span>
+</div>
+<a class="flex items-center gap-3 px-4 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span class="font-body-sm text-body-sm truncate">Inteligencia Artificial</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span class="font-body-sm text-body-sm truncate">Metodología Investigación</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">database</span>
+<span class="font-body-sm text-body-sm truncate">Arquitectura de Datos</span>
+</a>
+</nav>
+<!-- CTA & Footer -->
+<div class="px-density-regular mt-auto pt-4 space-y-4">
+<button class="w-full bg-primary text-on-primary py-2.5 px-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Research Task
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- MAIN CANVAS -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TOP APP BAR (Shared Component) -->
+<header class="flex justify-between items-center w-full px-container-padding py-density-regular sticky top-0 z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-1 focus:ring-primary" placeholder="Buscar en AcademIA..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-highest/50 rounded-full transition-all">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-2 ml-2 border-l border-outline-variant">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-label-md leading-tight">Dr. Julian Carrera</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Investigador Senior</p>
+</div>
+<img class="w-9 h-9 rounded-full bg-primary-container object-cover" data-alt="A professional headshot of a middle-aged academic researcher with a kind expression, wearing a dark blazer and a light blue shirt. The background is a blurred university library setting with soft focus on book spines, maintaining a clean and scholarly aesthetic in light mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8aYtiYs-9mDoD_Mb-9ZB7EDiFpx4iG8gBd5ObxGsIrwmnQ7lpKDe_jrgkRyJp5zxFu7yvQt3ryLi8YSmLxr_rbYN_n1q4u1wHNCYmWavr6UJiv1STqqgH9uxSzEvFtX5SH8T1izTVtHEoS0Szqez7ImN_7-AgErOy3I-152KcR_x4qbaxKbWq7t0I34winBpxu02gezvoE6E0f3N2JwKPjUAZMyXM6QOmBWWkggNx0q_BmAByWJQaQ3_HyjVzpXpilLUAM4M2CPU"/>
+</div>
+</div>
+</header>
+<!-- DASHBOARD CONTENT -->
+<div class="p-container-padding space-y-gutter">
+<!-- 1. Metric Cards (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Pendientes - Red Accent -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border-l-4 border-error hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-error font-label-md text-label-md uppercase tracking-wider">Tareas Pendientes</span>
+<span class="material-symbols-outlined text-error opacity-50 group-hover:opacity-100 transition-opacity">pending_actions</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h2 class="font-display text-[32px] leading-none">12</h2>
+<span class="text-error font-label-sm text-label-sm">+2 hoy</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mt-1">Requieren atención inmediata</p>
+</div>
+<!-- Próximas - Amber Accent -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border-l-4 border-tertiary-container hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-tertiary font-label-md text-label-md uppercase tracking-wider">Próximas a Vencer</span>
+<span class="material-symbols-outlined text-tertiary opacity-50 group-hover:opacity-100 transition-opacity">running_with_errors</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h2 class="font-display text-[32px] leading-none">05</h2>
+<span class="text-tertiary font-label-sm text-label-sm">En 48h</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mt-1">Hitos críticos de la semana</p>
+</div>
+<!-- Completadas - Green Accent -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border-l-4 border-secondary hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-secondary font-label-md text-label-md uppercase tracking-wider">Completadas</span>
+<span class="material-symbols-outlined text-secondary opacity-50 group-hover:opacity-100 transition-opacity">check_circle</span>
+</div>
+<div class="flex items-baseline gap-2">
+<h2 class="font-display text-[32px] leading-none">48</h2>
+<span class="text-secondary font-label-sm text-label-sm">85% meta</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mt-1">Progreso total del semestre</p>
+</div>
+</section>
+<!-- 2. Productivity Chart (Linear Style) -->
+<section class="bg-surface-container-lowest p-6 rounded-xl shadow-sm overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Productividad Semanal</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Horas de investigación dedicada</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container text-label-md rounded-md hover:bg-surface-container-high transition-colors">Día</button>
+<button class="px-3 py-1 bg-primary text-on-primary text-label-md rounded-md">Semana</button>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2 border-b border-outline-variant pb-2 relative">
+<!-- Grid Lines -->
+<div class="absolute inset-x-0 top-0 border-t border-outline-variant/10 h-1/4"></div>
+<div class="absolute inset-x-0 top-1/4 border-t border-outline-variant/10 h-1/4"></div>
+<div class="absolute inset-x-0 top-2/4 border-t border-outline-variant/10 h-1/4"></div>
+<div class="absolute inset-x-0 top-3/4 border-t border-outline-variant/10 h-1/4"></div>
+<!-- Bars -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full max-w-[40px] bg-primary-container rounded-t-sm transition-all duration-300 group-hover:bg-primary" style="height: 40%;"></div>
+<span class="text-label-sm mt-2 text-on-surface-variant">Lun</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full max-w-[40px] bg-primary-container rounded-t-sm transition-all duration-300 group-hover:bg-primary" style="height: 65%;"></div>
+<span class="text-label-sm mt-2 text-on-surface-variant">Mar</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full max-w-[40px] bg-primary-container rounded-t-sm transition-all duration-300 group-hover:bg-primary" style="height: 85%;"></div>
+<span class="text-label-sm mt-2 text-on-surface-variant">Mié</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full max-w-[40px] bg-primary-container rounded-t-sm transition-all duration-300 group-hover:bg-primary" style="height: 50%;"></div>
+<span class="text-label-sm mt-2 text-on-surface-variant">Jue</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full max-w-[40px] bg-primary rounded-t-sm" style="height: 95%;"></div>
+<span class="text-label-sm mt-2 text-on-surface font-bold">Vie</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full max-w-[40px] bg-primary-container rounded-t-sm transition-all duration-300 group-hover:bg-primary" style="height: 30%;"></div>
+<span class="text-label-sm mt-2 text-on-surface-variant">Sáb</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full max-w-[40px] bg-primary-container rounded-t-sm transition-all duration-300 group-hover:bg-primary" style="height: 20%;"></div>
+<span class="text-label-sm mt-2 text-on-surface-variant">Dom</span>
+</div>
+</div>
+</section>
+<!-- 3. Upcoming Tasks (Academic Table List) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="px-6 py-4 flex justify-between items-center border-b border-outline-variant/30">
+<h3 class="font-headline-sm text-headline-sm text-primary">Próximas Tareas</h3>
+<button class="text-primary font-label-md hover:underline">Ver todas</button>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- Task Item 1 -->
+<div class="flex items-center px-6 py-3 hover:bg-surface-container-low transition-colors group">
+<div class="flex-1 flex items-center gap-4">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+<div>
+<p class="font-body-md font-semibold">Revisión de Literatura - IA Generativa</p>
+<p class="font-body-sm text-on-surface-variant">Metodología de Investigación</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<span class="block font-label-sm text-outline uppercase">Deadline</span>
+<span class="font-body-sm text-error font-medium">Mañana, 10:00 AM</span>
+</div>
+<div class="w-24">
+<span class="px-2 py-0.5 bg-error-container text-on-error-container rounded font-label-sm">Crítico</span>
+</div>
+<button class="opacity-0 group-hover:opacity-100 p-1 rounded-md hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Task Item 2 -->
+<div class="flex items-center px-6 py-3 hover:bg-surface-container-low transition-colors group">
+<div class="flex-1 flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary">low_priority</span>
+<div>
+<p class="font-body-md font-semibold">Análisis de Resultados Cuantitativos</p>
+<p class="font-body-sm text-on-surface-variant">Arquitectura de Datos</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<span class="block font-label-sm text-outline uppercase">Deadline</span>
+<span class="font-body-sm text-on-surface font-medium">15 Oct, 2023</span>
+</div>
+<div class="w-24">
+<span class="px-2 py-0.5 bg-tertiary-container text-on-tertiary-container rounded font-label-sm">Media</span>
+</div>
+<button class="opacity-0 group-hover:opacity-100 p-1 rounded-md hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Task Item 3 -->
+<div class="flex items-center px-6 py-3 hover:bg-surface-container-low transition-colors group">
+<div class="flex-1 flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">done_all</span>
+<div>
+<p class="font-body-md font-semibold text-outline line-through">Propuesta de Tesis - Borrador 1</p>
+<p class="font-body-sm text-outline">Administración Académica</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<span class="block font-label-sm text-outline uppercase">Completado</span>
+<span class="font-body-sm text-outline">Ayer</span>
+</div>
+<div class="w-24">
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-sm">Finalizado</span>
+</div>
+<button class="opacity-0 group-hover:opacity-100 p-1 rounded-md hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Quick Action (Academic Style) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-[28px]">note_add</span>
+<span class="absolute right-full mr-4 bg-primary text-on-primary px-3 py-1 rounded text-label-md opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity">Añadir Citación</span>
+</button>
+<script>
+        // Micro-interaction for sidebar links
+        document.querySelectorAll('aside nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('aside nav a').forEach(l => {
+                    l.classList.remove('border-l-2', 'border-primary', 'text-primary', 'font-bold', 'bg-secondary-container/20', 'scale-95');
+                    l.classList.add('text-on-surface-variant');
+                });
+                link.classList.remove('text-on-surface-variant');
+                link.classList.add('border-l-2', 'border-primary', 'text-primary', 'font-bold', 'bg-secondary-container/20', 'scale-95');
+            });
+        });
+
+        // Simple dashboard notification effect
+        setTimeout(() => {
+            const dot = document.createElement('div');
+            dot.className = 'absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface';
+            document.querySelector('.material-symbols-outlined:contains("notifications")')?.parentElement.appendChild(dot);
+        }, 3000);
+    </script>
+</body></html>

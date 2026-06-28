@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lista de Tareas | AcademIA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        
+        /* Custom scrollbar for academic density */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e8e1dd;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c2c7d0;
+        }
+
+        .task-row:hover .quick-actions {
+            opacity: 1;
+        }
+    </style>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#1e1b19",
+                    "on-secondary-container": "#007168",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f7efeb",
+                    "secondary-container": "#70f8e8",
+                    "on-primary-fixed-variant": "#184974",
+                    "primary-fixed": "#d1e4ff",
+                    "inverse-surface": "#33302d",
+                    "on-primary-container": "#95bff1",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#fca967",
+                    "primary-fixed-dim": "#a0cafc",
+                    "outline": "#72777f",
+                    "surface-container-high": "#eee7e3",
+                    "secondary-fixed": "#70f8e8",
+                    "tertiary": "#552900",
+                    "surface-bright": "#fff8f5",
+                    "surface": "#fff8f5",
+                    "surface-container-low": "#faf2ee",
+                    "tertiary-fixed": "#ffdcc4",
+                    "on-secondary-fixed": "#00201d",
+                    "on-surface-variant": "#42474f",
+                    "tertiary-fixed-dim": "#ffb780",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "primary-container": "#1f4e79",
+                    "surface-container": "#f4ece8",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#001d35",
+                    "surface-tint": "#35618d",
+                    "outline-variant": "#c2c7d0",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#763c00",
+                    "secondary": "#006a62",
+                    "background": "#fff8f5",
+                    "secondary-fixed-dim": "#4fdbcc",
+                    "on-background": "#1e1b19",
+                    "primary": "#00375e",
+                    "on-tertiary-fixed": "#2f1400",
+                    "inverse-primary": "#a0cafc",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#e0d9d5",
+                    "surface-variant": "#e8e1dd",
+                    "on-secondary-fixed-variant": "#005049",
+                    "surface-container-highest": "#e8e1dd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-width": "260px",
+                    "density-roomy": "16px",
+                    "gutter": "16px",
+                    "density-tight": "4px",
+                    "density-regular": "8px",
+                    "container-padding": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SideNav: Executing JSON logic -->
+<aside class="w-sidebar-width h-screen sticky left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col py-density-roomy z-40">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white font-black">A</div>
+<span class="font-display text-display text-primary leading-none">AcademIA</span>
+</div>
+<div class="px-3 space-y-1 mb-8">
+<div class="text-on-surface-variant font-label-md px-3 mb-2 opacity-50 uppercase tracking-widest text-[10px]">Workspace</div>
+<button class="w-full text-left px-3 py-2 rounded transition-colors hover:bg-surface-container-high text-on-surface-variant group flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded transition-colors border-l-2 border-primary text-primary font-bold bg-secondary-container/20 group flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded transition-colors hover:bg-surface-container-high text-on-surface-variant group flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded transition-colors hover:bg-surface-container-high text-on-surface-variant group flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</button>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-on-primary py-2.5 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 duration-100 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Research Task
+                </button>
+</div>
+<div class="px-3 mt-6 pt-6 border-t border-outline-variant space-y-1">
+<button class="w-full text-left px-3 py-2 rounded transition-colors hover:bg-surface-container-high text-on-surface-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded transition-colors hover:bg-surface-container-high text-on-surface-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface overflow-hidden">
+<!-- TopAppBar: Executing JSON logic -->
+<header class="flex justify-between items-center w-full px-container-padding py-density-regular sticky top-0 z-50 bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant/30">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant opacity-60 text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-body-sm font-body-sm focus:ring-1 focus:ring-primary" placeholder="Search tasks, papers, or courses..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-surface-container-highest/50 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-2 ml-2 border-l border-outline-variant">
+<div class="text-right hidden md:block">
+<p class="font-label-md text-label-md text-on-surface leading-none">M. Sc. Elena Rossi</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-tighter">Neuroscience Researcher</p>
+</div>
+<div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a female academic researcher with a clean, scholarly aesthetic. She is wearing modern eyewear and a professional blazer. The background is a soft-focus laboratory setting with warm, ambient lighting that complements the University Blue and warm-gray palette of the AcademIA brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc5gHST2WjiTFuGA0NOnnHvunazrfemsAhTCwz8ulMGoNW_et18PadfKWqH_d4i0JOaLoF_6t1hJxBciSz5_qi4OHJ2g5QnbfK7u0WxLOJeRe6TyOPHnyIQ0Z0nXfoSm_qXG6Rk1dg9A1SzodyltFoS0OKYfZbM4gCXUmMuNHlh8u25NIah0LPKcIGKPndtO-ecd1hdWNjAg8OPVQ30IyEscLIGpnno4w0ynV03YNh1KTant-_KUwLL_DAGX2fcyHV_bX7lCfdOC4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Table Content Area -->
+<section class="flex-1 overflow-y-auto p-container-padding">
+<!-- Filters and Breadcrumbs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant font-label-md text-[11px] mb-2 uppercase tracking-widest">
+<span>Master Workspace</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Tasks</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-primary">Master's Research Tasks</h1>
+</div>
+<!-- Filters -->
+<div class="flex items-center gap-2">
+<div class="flex bg-surface-container-low p-1 rounded-lg border border-outline-variant">
+<select class="bg-transparent border-none py-1 px-3 text-label-md font-label-md focus:ring-0 cursor-pointer">
+<option>All Courses</option>
+<option>Adv. Neural Networks</option>
+<option>Research Ethics</option>
+<option>Cognitive Bio</option>
+</select>
+<div class="w-px h-4 self-center bg-outline-variant mx-1"></div>
+<select class="bg-transparent border-none py-1 px-3 text-label-md font-label-md focus:ring-0 cursor-pointer">
+<option>All Priorities</option>
+<option>High Priority</option>
+<option>Medium Priority</option>
+<option>Low Priority</option>
+</select>
+</div>
+<button class="p-2 bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Academic Table (Linear Style) -->
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider w-12">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider min-w-[300px]">Título de tarea</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Curso</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Prioridad</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Estado</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Fecha límite</th>
+<th class="py-3 px-4 w-24"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1: High Priority -->
+<tr class="task-row group hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-[18px]">article</span>
+<span class="font-body-md text-on-surface">Literature Review: Neural Plasticity Draft</span>
+</div>
+</td>
+<td class="py-2 px-4 text-on-surface-variant text-body-sm">Neuroscience 501</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-error/10 text-error border border-error/20">
+                                        Alta
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                        In Progress
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-2 text-error font-medium text-body-sm">
+<span class="material-symbols-outlined text-[16px]">event</span>
+                                        Oct 24, 2023
+                                    </div>
+</td>
+<td class="py-2 px-4">
+<div class="quick-actions opacity-0 flex items-center gap-1 transition-opacity">
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Medium Priority -->
+<tr class="task-row group hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">database</span>
+<span class="font-body-md text-on-surface">Statistical Dataset Cleaning: Cohort B</span>
+</div>
+</td>
+<td class="py-2 px-4 text-on-surface-variant text-body-sm">Data Analysis II</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-100 text-amber-700 border border-amber-200">
+                                        Media
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary-container/50 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-[16px]">event</span>
+                                        Oct 28, 2023
+                                    </div>
+</td>
+<td class="py-2 px-4">
+<div class="quick-actions opacity-0 flex items-center gap-1 transition-opacity">
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Completed / Low -->
+<tr class="task-row group hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4"><input checked="" class="rounded border-outline-variant text-primary focus:ring-primary opacity-50" type="checkbox"/></td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-body-md text-on-surface-variant line-through opacity-60">Ethics Committee Application</span>
+</div>
+</td>
+<td class="py-2 px-4 text-on-surface-variant text-body-sm opacity-60">Institutional Policy</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-secondary/10 text-secondary border border-secondary/20">
+                                        Baja
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary text-white">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                                        Completada
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm opacity-60">
+<span class="material-symbols-outlined text-[16px]">event</span>
+                                        Oct 15, 2023
+                                    </div>
+</td>
+<td class="py-2 px-4">
+<div class="quick-actions opacity-0 flex items-center gap-1 transition-opacity">
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4: High Priority -->
+<tr class="task-row group hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-[18px]">experiment</span>
+<span class="font-body-md text-on-surface">Lab Experiment: Signal Variance Tests</span>
+</div>
+</td>
+<td class="py-2 px-4 text-on-surface-variant text-body-sm">Neuroscience 501</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-error/10 text-error border border-error/20">
+                                        Alta
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary-container/50 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-2 text-error font-bold text-body-sm animate-pulse">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                                        Oct 23, 2023
+                                    </div>
+</td>
+<td class="py-2 px-4">
+<div class="quick-actions opacity-0 flex items-center gap-1 transition-opacity">
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Medium Priority -->
+<tr class="task-row group hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-4"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]">menu_book</span>
+<span class="font-body-md text-on-surface">Bibliography Compiling: Thesis Ch. 2</span>
+</div>
+</td>
+<td class="py-2 px-4 text-on-surface-variant text-body-sm">Research Methodology</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-100 text-amber-700 border border-amber-200">
+                                        Media
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                        In Progress
+                                    </span>
+</td>
+<td class="py-2 px-4">
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-[16px]">event</span>
+                                        Nov 02, 2023
+                                    </div>
+</td>
+<td class="py-2 px-4">
+<div class="quick-actions opacity-0 flex items-center gap-1 transition-opacity">
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Table Footer / Pagination Info -->
+<div class="bg-surface-container-low px-4 py-3 border-t border-outline-variant flex items-center justify-between text-label-md text-on-surface-variant">
+<span>Showing 5 of 24 tasks</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface rounded border border-outline-variant hover:bg-surface-container-high transition-colors">Anterior</button>
+<button class="px-3 py-1 bg-surface rounded border border-outline-variant hover:bg-surface-container-high transition-colors">Siguiente</button>
+</div>
+</div>
+</div>
+<!-- Quick Stats / Cards Bento Grid -->
+<div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-5 bg-primary-container/20 rounded-xl border border-primary/20 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-2">trending_up</span>
+<p class="font-label-md text-on-primary-fixed-variant uppercase">Academic Progress</p>
+<h3 class="font-headline-md text-headline-md text-primary mt-1">78% Complete</h3>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-4">
+<div class="bg-primary h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<div class="p-5 bg-error-container/20 rounded-xl border border-error/20">
+<span class="material-symbols-outlined text-error mb-2">alarm</span>
+<p class="font-label-md text-on-error-container uppercase">Deadlines Today</p>
+<h3 class="font-headline-md text-headline-md text-error mt-1">2 Urgent Tasks</h3>
+<p class="text-body-sm text-on-surface-variant mt-2">Requires immediate attention to avoid delay.</p>
+</div>
+<div class="p-5 bg-secondary-container/20 rounded-xl border border-secondary/20">
+<span class="material-symbols-outlined text-secondary mb-2">assignment_turned_in</span>
+<p class="font-label-md text-on-secondary-container uppercase">Tasks Done</p>
+<h3 class="font-headline-md text-headline-md text-secondary mt-1">112 Completed</h3>
+<p class="text-body-sm text-on-surface-variant mt-2">Academic year total tasks archived.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        // Checkbox interaction simulation
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const row = this.closest('tr');
+                if (row && this.checked) {
+                    row.querySelector('span.font-body-md').classList.add('line-through', 'opacity-60');
+                } else if (row) {
+                    row.querySelector('span.font-body-md').classList.remove('line-through', 'opacity-60');
+                }
+            });
+        });
+
+        // Search highlight simulation
+        const searchInput = document.querySelector('input[placeholder*="Search"]');
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.task-row').forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body></html>

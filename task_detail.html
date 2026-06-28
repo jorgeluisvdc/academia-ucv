@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle de Tarea - AcademIA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1e1b19",
+                        "on-secondary-container": "#007168",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f7efeb",
+                        "secondary-container": "#70f8e8",
+                        "on-primary-fixed-variant": "#184974",
+                        "primary-fixed": "#d1e4ff",
+                        "inverse-surface": "#33302d",
+                        "on-primary-container": "#95bff1",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fca967",
+                        "primary-fixed-dim": "#a0cafc",
+                        "outline": "#72777f",
+                        "surface-container-high": "#eee7e3",
+                        "secondary-fixed": "#70f8e8",
+                        "tertiary": "#552900",
+                        "surface-bright": "#fff8f5",
+                        "surface": "#fff8f5",
+                        "surface-container-low": "#faf2ee",
+                        "tertiary-fixed": "#ffdcc4",
+                        "on-secondary-fixed": "#00201d",
+                        "on-surface-variant": "#42474f",
+                        "tertiary-fixed-dim": "#ffb780",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#6f3800",
+                        "primary-container": "#1f4e79",
+                        "surface-container": "#f4ece8",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001d35",
+                        "surface-tint": "#35618d",
+                        "outline-variant": "#c2c7d0",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#763c00",
+                        "secondary": "#006a62",
+                        "background": "#fff8f5",
+                        "secondary-fixed-dim": "#4fdbcc",
+                        "on-background": "#1e1b19",
+                        "primary": "#00375e",
+                        "on-tertiary-fixed": "#2f1400",
+                        "inverse-primary": "#a0cafc",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#e0d9d5",
+                        "surface-variant": "#e8e1dd",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-container-highest": "#e8e1dd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "density-roomy": "16px",
+                        "gutter": "16px",
+                        "density-tight": "4px",
+                        "density-regular": "8px",
+                        "container-padding": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                        "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .notion-editor:empty:before {
+            content: "Comienza a escribir o pulsa '/' para comandos...";
+            color: #72777f;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface overflow-hidden">
+<!-- Dashboard Background (Mocked) -->
+<div class="flex h-screen w-full blur-sm grayscale-[0.2]">
+<!-- SideNavBar Anchor -->
+<aside class="w-sidebar-width h-screen bg-surface-container-low border-r border-outline-variant flex flex-col py-density-roomy">
+<div class="px-6 mb-8">
+<h1 class="font-display text-display text-primary">AcademIA</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Master's Workspace</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="px-6 py-3 flex items-center gap-3 border-l-2 border-primary text-primary font-bold bg-secondary-container/20">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="px-6 py-3 flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</div>
+<div class="px-6 py-3 flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</div>
+<div class="px-6 py-3 flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+</aside>
+<!-- Main Canvas Mock -->
+<main class="flex-1 overflow-hidden">
+<!-- TopAppBar Anchor -->
+<header class="flex justify-between items-center w-full px-container-padding py-density-regular sticky top-0 z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg text-headline-lg font-black text-primary">AcademIA</span>
+<div class="bg-surface-container p-2 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">search</span>
+<span class="text-on-surface-variant text-body-md">Search academic resources...</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-highest/50 rounded-full cursor-pointer">notifications</span>
+<img class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A professional academic profile picture of a young researcher in a clean, modern studio setting with soft lighting. The background is a minimalist office with books and a warm wood desk. High quality digital photography with a corporate yet approachable aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAraGzhSnb7gr-GS3AdIfaSXxHCM5TVlassbkrqbVio8PuaD5tI3XsRMnkYwBZrU6BfbS7OHdcnFRgQMWNGlSw5zzj2LBp2gBvPXZo6QMzSwnfR5rEIOrzae-qb0G2jRSa6nzfco2mU2OHZNrSoAeARGoxmsPoxZTOtTjA_sFLiYhoQceiM_aBoV2vn9C8Deok7hk2JI7AJQURWJaDbtg7NQR-5hESjXSVpFRvP8DmBb1_HuN7ZrY0nd-1t6dIFtseTSdUh7jna-k8"/>
+</div>
+</header>
+<div class="p-container-padding grid grid-cols-12 gap-gutter">
+<div class="col-span-8 bg-surface-container rounded-lg h-64 p-6 shadow-sm border border-outline-variant/30"></div>
+<div class="col-span-4 bg-surface-container rounded-lg h-64 p-6 shadow-sm border border-outline-variant/30"></div>
+<div class="col-span-12 bg-surface-container rounded-lg h-96 p-6 shadow-sm border border-outline-variant/30"></div>
+</div>
+</main>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-[100] bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-6">
+<!-- Large Centered Modal -->
+<div class="bg-surface-container-lowest w-full max-w-4xl max-h-[921px] rounded-lg shadow-2xl flex flex-col border border-outline-variant overflow-hidden animate-in fade-in zoom-in duration-300">
+<!-- Modal Header -->
+<div class="flex items-center justify-between px-8 pt-8 pb-4">
+<input class="font-headline-lg text-headline-lg bg-transparent border-none focus:ring-0 w-full hover:bg-surface-container-low rounded p-2 -ml-2 transition-colors text-on-surface placeholder:text-outline" placeholder="Título de la tarea" type="text" value="Entrega de Tesis - Capítulo 1"/>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto px-8 py-4 space-y-8">
+<!-- Properties Grid -->
+<div class="grid grid-cols-3 gap-6">
+<!-- Priority Selector -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-base">priority_high</span>
+                            Prioridad
+                        </label>
+<select class="w-full bg-surface-container-low border-outline-variant rounded-lg font-body-md text-on-surface py-2 focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+<option value="low">Baja</option>
+<option selected="" value="medium">Media</option>
+<option value="high">Alta</option>
+</select>
+</div>
+<!-- Date Selector -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-base">calendar_month</span>
+                            Fecha de Entrega
+                        </label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-outline-variant rounded-lg font-body-md text-on-surface py-2 focus:border-primary focus:ring-1 focus:ring-primary transition-all pl-10" type="date" value="2024-11-20"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline group-focus-within:text-primary transition-colors text-sm">event</span>
+</div>
+</div>
+<!-- Course Selector -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-base">school</span>
+                            Curso / Proyecto
+                        </label>
+<select class="w-full bg-surface-container-low border-outline-variant rounded-lg font-body-md text-on-surface py-2 focus:border-primary focus:ring-1 focus:ring-primary transition-all">
+<option value="thesis">Metodología de Investigación</option>
+<option value="advanced">Econometría Avanzada</option>
+<option value="seminar">Seminario de Tesis I</option>
+</select>
+</div>
+</div>
+<!-- Description Area (Notion style) -->
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-on-surface-variant border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined">notes</span>
+<label class="font-label-md text-label-md">Descripción y Notas de Investigación</label>
+</div>
+<div class="notion-editor min-h-[300px] font-body-md text-body-md text-on-surface focus:outline-none py-2 leading-relaxed" contenteditable="true">
+<h3 class="font-headline-sm mb-2">Objetivos del capítulo</h3>
+<p class="mb-4">Este primer capítulo debe sentar las bases teóricas de la investigación. Es fundamental revisar las fuentes citadas en el seminario anterior.</p>
+<ul class="list-disc pl-5 mb-4 space-y-1">
+<li>Revisión bibliográfica (Notion DB).</li>
+<li>Definición de la pregunta de investigación.</li>
+<li>Marco teórico inicial.</li>
+</ul>
+<div class="bg-surface-container rounded-lg p-4 border-l-4 border-primary italic text-on-surface-variant">
+                            "Recordar que el profesor Martínez hizo énfasis en la bibliografía de 2023 en adelante."
+                        </div>
+</div>
+</div>
+<!-- Attachments / Metadata (Academic Context) -->
+<div class="pt-4 space-y-3">
+<div class="flex items-center justify-between">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Archivos Adjuntos</h4>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">add</span>
+                            Añadir recurso
+                        </button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary">description</span>
+<div class="flex-1 min-w-0">
+<p class="text-body-sm font-medium truncate">Borrador_Cap1_v0.1.pdf</p>
+<p class="text-[10px] text-outline">Actualizado hace 2 días</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface opacity-0 group-hover:opacity-100 transition-opacity">more_vert</span>
+</div>
+<div class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary">link</span>
+<div class="flex-1 min-w-0">
+<p class="text-body-sm font-medium truncate">Mendeley Library: Thesis Refs</p>
+<p class="text-[10px] text-outline">Enlace externo</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-8 py-6 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<button class="text-error flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-error-container/30 transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">delete</span>
+                    Eliminar tarea
+                </button>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-colors">
+                        Cancelar
+                    </button>
+<button class="px-8 py-2 bg-primary text-white font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all">
+                        Guardar cambios
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- FAB Suppression Logic: Not rendering FAB on Detail/Modal screen per guidelines -->
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('select, input').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.classList.add('scale-[1.01]');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Close modal logic (visual only for this demo)
+        document.querySelector('.material-symbols-outlined[content="close"]')?.parentElement.addEventListener('click', () => {
+            document.querySelector('.fixed.inset-0').style.display = 'none';
+        });
+
+        // Notion-like commands listener (placeholder)
+        const editor = document.querySelector('.notion-editor');
+        editor.addEventListener('keyup', (e) => {
+            if (e.key === '/') {
+                console.log('Show command palette');
+                // Could implement a small popover here
+            }
+        });
+    </script>
+</body></html>
