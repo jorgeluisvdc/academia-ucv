@@ -1,14 +1,15 @@
 import { createClient } from '@/lib/supabase/server';
+import { Database } from '@/types/supabase';
 
 /*** COURSE CRUD ***/
-export async function createCourse(data: { title: string; description?: string }) {
+export async function createCourse(data: Database['public']['Tables']['courses']['Insert']) {
   const supabase = await createClient();
-  const { data: created, error } = await supabase.from('courses').insert(data).select().single();
+  const { data: created, error } = await supabase.from('courses').insert([data]).select().single();
   if (error) throw error;
   return created;
 }
 
-export async function updateCourse(id: number, data: Partial<{ title: string; description: string }>) {
+export async function updateCourse(id: string, data: Partial<Database['public']['Tables']['courses']['Update']>) {
   const supabase = await createClient();
   const { data: updated, error } = await supabase.from('courses').update(data).eq('id', id).select().single();
   if (error) throw error;
@@ -30,9 +31,9 @@ export async function listCourses() {
 }
 
 /*** TASK CRUD ***/
-export async function createTask(data: { title: string; course_id: number; priority: string; status: string }) {
+export async function createTask(data: Database['public']['Tables']['tasks']['Insert']) {
   const supabase = await createClient();
-  const { data: created, error } = await supabase.from('tasks').insert(data).select().single();
+  const { data: created, error } = await supabase.from('tasks').insert([data]).select().single();
   if (error) throw error;
   return created;
 }
